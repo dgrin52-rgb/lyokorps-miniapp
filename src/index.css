@@ -179,3 +179,199 @@ button {
     text-align: center;
   }
 }
+
+/* =========================================================
+   ===== HomePage responsive styles =====
+========================================================= */
+
+.home-page {
+  width: 100%;
+}
+
+.home-page__title {
+  line-height: 1.2;
+}
+
+.home-page__subtitle {
+  line-height: 1.4;
+}
+
+.home-page__cta {
+  width: 100%;
+}
+
+.home-page__cta-btn--primary,
+.home-page__cta-btn--secondary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.home-page__services {
+  width: 100%;
+}
+
+.home-page__service-card {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s ease;
+}
+
+.home-page__service-card:active {
+  transform: scale(0.98);
+}
+
+.home-page__modal-overlay {
+  padding: env(safe-area-inset-top) clamp(10px, 2vw, 20px) env(safe-area-inset-bottom);
+}
+
+.home-page__modal {
+  max-height: min(80vh, 500px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.home-page__modal-close {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.home-page__modal-btn--primary,
+.home-page__modal-btn--secondary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 44px;
+}
+
+/* Очень маленькие экраны (меньше 360px) */
+@media (max-width: 360px) {
+  .home-page {
+    padding: clamp(16px, 4vw, 32px) clamp(8px, 2vw, 16px);
+  }
+
+  .home-page__title {
+    font-size: clamp(20px, 5.5vw, 36px);
+  }
+
+  .home-page__cta-btn--primary,
+  .home-page__cta-btn--secondary {
+    minWidth: 100% !important;
+    flex-basis: 100%;
+  }
+
+  .home-page__services {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Планшеты и десктоп */
+@media (min-width: 768px) {
+  .home-page__services {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-page__services {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* =========================================================
+   ===== PricelistPage responsive styles =====
+========================================================= */
+
+.pricelist-page {
+  width: 100%;
+}
+
+.pricelist-page__title {
+  line-height: 1.2;
+}
+
+.pricelist-page__subtitle {
+  line-height: 1.4;
+}
+
+.pricelist-page__tabs {
+  width: 100%;
+  justify-content: center;
+}
+
+.pricelist-page__tab-btn {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  white-space: nowrap;
+}
+
+.pricelist-page__content {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.pricelist-page__category-title {
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.pricelist-page__category-subtitle,
+.pricelist-page__category-desc {
+  line-height: 1.5;
+}
+
+.pricelist-page__services {
+  width: 100%;
+}
+
+.pricelist-page__service-item {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.pricelist-page__service-item:active {
+  transform: scale(0.98);
+}
+
+.pricelist-page__order-btn {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 44px;
+  width: 100%;
+}
+
+/* Маленькие экраны */
+@media (max-width: 480px) {
+  .pricelist-page__tabs {
+    gap: clamp(4px, 1.5vw, 8px) !important;
+  }
+
+  .pricelist-page__tab-btn {
+    padding: clamp(8px, 2vw, 10px) clamp(12px, 3vw, 16px) !important;
+    font-size: clamp(11px, 3vw, 14px) !important;
+    minWidth: min(120px, 28vw) !important;
+  }
+
+  .pricelist-page__service-item {
+    padding: clamp(12px, 3vw, 16px) !important;
+  }
+}
+
+/* Планшеты и десктоп */
+@media (min-width: 768px) {
+  .pricelist-page__services {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(16px, 4vw, 24px);
+  }
+
+  .pricelist-page__service-item {
+    flex-direction: column !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pricelist-page__services {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

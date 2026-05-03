@@ -93,49 +93,52 @@ const PricelistPage = () => {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
+      className="pricelist-page"
       style={{
         minHeight: 'calc(100vh - 70px)',
         background: 'linear-gradient(135deg, #000000 0%, #1a0000 50%, #000000 100%)',
-        padding: '30px 20px',
+        padding: 'clamp(20px, 5vw, 30px) clamp(12px, 3vw, 20px)',
         color: 'white'
       }}
     >
-      <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+      <div style={{ maxWidth: 'min(1200px, 95%)', margin: '0 auto', width: '100%' }}>
         {/* Заголовок */}
         <motion.h1
           initial={{ y: -20 }}
           animate={{ y: 0 }}
+          className="pricelist-page__title"
           style={{
-            fontSize: '42px',
+            fontSize: 'clamp(28px, 6vw, 42px)',
             color: '#ff0000',
             textAlign: 'center',
-            marginBottom: '10px',
+            marginBottom: 'clamp(8px, 2vw, 10px)',
             textShadow: '0 0 10px #ff0000'
           }}
         >
           📋 ПРАЙС-ЛИСТ
         </motion.h1>
         
-        <p style={{
+        <p className="pricelist-page__subtitle" style={{
           textAlign: 'center',
           color: '#ff6666',
-          fontSize: '18px',
-          marginBottom: '40px'
+          fontSize: 'clamp(14px, 4vw, 18px)',
+          marginBottom: 'clamp(24px, 5vw, 40px)'
         }}>
           Тех-лид / Digital-технолог | Последнее обновление: 25.11.2025
         </p>
 
         {/* Табы */}
-        <div style={{
+        <div className="pricelist-page__tabs" style={{
           display: 'flex',
           justifyContent: 'center',
-          gap: '10px',
-          marginBottom: '40px',
+          gap: 'clamp(6px, 2vw, 10px)',
+          marginBottom: 'clamp(24px, 5vw, 40px)',
           flexWrap: 'wrap'
         }}>
           {Object.keys(pricelistData).map((tab) => (
             <motion.button
               key={tab}
+              className="pricelist-page__tab-btn"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => setActiveTab(tab)}
@@ -145,13 +148,15 @@ const PricelistPage = () => {
                   : 'rgba(255, 0, 0, 0.1)',
                 border: '2px solid #ff0000',
                 color: activeTab === tab ? 'white' : '#ff0000',
-                padding: '12px 24px',
+                padding: 'clamp(10px, 2.5vw, 12px) clamp(16px, 4vw, 24px)',
                 borderRadius: '50px',
-                fontSize: '16px',
+                fontSize: 'clamp(13px, 3.5vw, 16px)',
                 fontWeight: 'bold',
                 cursor: 'pointer',
                 transition: 'all 0.3s',
-                minWidth: '150px'
+                minWidth: 'min(150px, 30vw)',
+                touchAction: 'manipulation',
+                WebkitTapHighlightColor: 'transparent'
               }}
             >
               {pricelistData[tab].title.split(' ')[0]}
@@ -165,34 +170,35 @@ const PricelistPage = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
+          className="pricelist-page__content"
           style={{
             background: 'rgba(255, 0, 0, 0.05)',
             border: '1px solid rgba(255, 0, 0, 0.2)',
-            borderRadius: '20px',
-            padding: '30px',
-            marginBottom: '30px'
+            borderRadius: 'clamp(12px, 3vw, 20px)',
+            padding: 'clamp(16px, 4vw, 30px)',
+            marginBottom: 'clamp(16px, 4vw, 30px)'
           }}
         >
-          <h2 style={{
+          <h2 className="pricelist-page__category-title" style={{
             color: '#ff0000',
-            fontSize: '32px',
-            marginBottom: '10px'
+            fontSize: 'clamp(22px, 5vw, 32px)',
+            marginBottom: 'clamp(8px, 2vw, 10px)'
           }}>
             {pricelistData[activeTab].title}
           </h2>
           
-          <p style={{
+          <p className="pricelist-page__category-subtitle" style={{
             color: '#ff9999',
-            fontSize: '18px',
-            marginBottom: '20px'
+            fontSize: 'clamp(15px, 4vw, 18px)',
+            marginBottom: 'clamp(12px, 3vw, 20px)'
           }}>
             {pricelistData[activeTab].subtitle}
           </p>
           
-          <p style={{
+          <p className="pricelist-page__category-desc" style={{
             color: '#cccccc',
-            fontSize: '16px',
-            marginBottom: '30px',
+            fontSize: 'clamp(14px, 3.5vw, 16px)',
+            marginBottom: 'clamp(16px, 4vw, 30px)',
             fontStyle: 'italic'
           }}>
             {pricelistData[activeTab].description}
