@@ -66,24 +66,26 @@ const HomePage = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.8 }}
+      className="home-page"
       style={{
         minHeight: 'calc(100dvh - 70px)',
         background: 'linear-gradient(135deg, #000000 0%, #1a0000 50%, #000000 100%)',
-        padding: '40px 20px',
+        padding: 'clamp(20px, 5vw, 40px) clamp(12px, 3vw, 20px)',
         textAlign: 'center',
       }}
     >
       {/* Заголовок */}
       <h1
+        className="home-page__title"
         style={{
-          fontSize: '42px',
+          fontSize: 'clamp(24px, 6vw, 42px)',
           color: '#ff0000',
           textShadow: '0 0 20px #ff0000',
-          marginBottom: '14px',
+          marginBottom: 'clamp(10px, 2vw, 14px)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          gap: '12px',
+          gap: 'clamp(8px, 2vw, 12px)',
           flexWrap: 'wrap',
         }}
       >
@@ -131,19 +133,20 @@ const HomePage = () => {
           to="/admin"
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
+          className="home-page__admin-btn"
           style={{
-            margin: '0 auto 18px',
+            margin: '0 auto clamp(12px, 2vw, 18px)',
             display: 'block',
             background: 'linear-gradient(45deg, #ff00ff, #ff66ff)',
             border: 'none',
             borderRadius: 14,
-            padding: '12px 16px',
+            padding: 'clamp(10px, 2vw, 12px) clamp(14px, 3vw, 16px)',
             fontWeight: 'bold',
             cursor: 'pointer',
             color: '#000',
-            fontSize: 14,
+            fontSize: 'clamp(13px, 3vw, 14px)',
             boxShadow: '0 0 20px rgba(255,0,255,0.35)',
-            minWidth: 240,
+            minWidth: 'min(240px, 90%)',
             textAlign: 'center',
           }}
           title={`Admin: ${tgUser?.id ?? 'no-user'}`}
@@ -153,10 +156,11 @@ const HomePage = () => {
       )}
 
       <p
+        className="home-page__subtitle"
         style={{
-          fontSize: '18px',
+          fontSize: 'clamp(16px, 4vw, 18px)',
           color: '#ff7777',
-          marginBottom: '18px',
+          marginBottom: 'clamp(14px, 3vw, 18px)',
         }}
       >
         Автовебинары • Чат-боты • Комплексные запуски
@@ -167,28 +171,31 @@ const HomePage = () => {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
+        className="home-page__cta"
         style={{
           display: 'flex',
-          gap: '12px',
+          gap: 'clamp(8px, 2vw, 12px)',
           justifyContent: 'center',
           flexWrap: 'wrap',
-          margin: '10px auto 28px',
-          maxWidth: 900,
+          margin: '10px auto clamp(20px, 4vw, 28px)',
+          maxWidth: '90%',
         }}
       >
         <button
           onClick={() => goToTelegram('обсуждение проекта')}
+          className="home-page__cta-btn--primary"
           style={{
             background: '#ff0000',
             border: 'none',
             borderRadius: 14,
-            padding: '14px 18px',
+            padding: 'clamp(12px, 3vw, 14px) clamp(16px, 4vw, 18px)',
             fontWeight: 'bold',
             cursor: 'pointer',
             color: '#000',
-            fontSize: 16,
+            fontSize: 'clamp(14px, 3.5vw, 16px)',
             boxShadow: '0 0 20px rgba(255,0,0,0.35)',
-            minWidth: 220,
+            minWidth: 'min(220px, 45%)',
+            flex: '1 1 auto',
           }}
         >
           Написать в Telegram
@@ -196,16 +203,18 @@ const HomePage = () => {
 
         <button
           onClick={() => navigate('/pricelist')}
+          className="home-page__cta-btn--secondary"
           style={{
             background: 'transparent',
             border: '1px solid rgba(255,0,0,0.8)',
             borderRadius: 14,
-            padding: '14px 18px',
+            padding: 'clamp(12px, 3vw, 14px) clamp(16px, 4vw, 18px)',
             fontWeight: 'bold',
             cursor: 'pointer',
             color: '#fff',
-            fontSize: 16,
-            minWidth: 220,
+            fontSize: 'clamp(14px, 3.5vw, 16px)',
+            minWidth: 'min(220px, 45%)',
+            flex: '1 1 auto',
           }}
         >
           Узнать стоимость
@@ -214,12 +223,14 @@ const HomePage = () => {
 
       {/* Карточки */}
       <div
+        className="home-page__services"
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-          gap: '20px',
-          maxWidth: 1000,
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 90%), 1fr))',
+          gap: 'clamp(16px, 4vw, 20px)',
+          maxWidth: '100%',
           margin: '0 auto',
+          padding: '0 clamp(8px, 2vw, 16px)',
         }}
       >
         {services.map((service, index) => (
@@ -228,18 +239,20 @@ const HomePage = () => {
             onClick={() => openService(service)}
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.98 }}
+            className="home-page__service-card"
             style={{
               background: '#000',
               border: `2px solid ${service.color}`,
               borderRadius: 18,
-              padding: 24,
+              padding: 'clamp(16px, 4vw, 24px)',
               cursor: 'pointer',
+              minHeight: 'min(200px, 30vh)',
             }}
           >
-            <div style={{ fontSize: 46 }}>{service.icon}</div>
-            <h3 style={{ color: service.color, marginTop: 12 }}>{service.title}</h3>
-            <p style={{ color: '#ccc', fontSize: 14 }}>{service.desc}</p>
-            <div style={{ marginTop: 10, fontSize: 12, color: '#888' }}>
+            <div style={{ fontSize: 'clamp(32px, 8vw, 46px)' }}>{service.icon}</div>
+            <h3 style={{ color: service.color, marginTop: 12, fontSize: 'clamp(16px, 4vw, 20px)' }}>{service.title}</h3>
+            <p style={{ color: '#ccc', fontSize: 'clamp(12px, 3vw, 14px)', marginTop: 'clamp(6px, 1.5vw, 10px)' }}>{service.desc}</p>
+            <div style={{ marginTop: 'clamp(8px, 2vw, 10px)', fontSize: 'clamp(10px, 2.5vw, 12px)', color: '#888' }}>
               Нажми, чтобы подробнее
             </div>
           </motion.div>
@@ -254,6 +267,7 @@ const HomePage = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeService}
+            className="home-page__modal-overlay"
             style={{
               position: 'fixed',
               inset: 0,
@@ -263,6 +277,7 @@ const HomePage = () => {
               justifyContent: 'center',
               alignItems: 'flex-end',
               paddingBottom: 'env(safe-area-inset-bottom)',
+              padding: 'clamp(10px, 2vw, 20px)',
             }}
           >
             <motion.div
@@ -271,50 +286,58 @@ const HomePage = () => {
               exit={{ y: 300 }}
               transition={{ type: 'spring', damping: 25 }}
               onClick={(e) => e.stopPropagation()}
+              className="home-page__modal"
               style={{
                 width: '100%',
-                maxWidth: 600,
+                maxWidth: 'min(600px, 95vw)',
                 background: '#0a0a0a',
                 borderRadius: '20px 20px 0 0',
-                padding: 20,
+                padding: 'clamp(16px, 4vw, 20px)',
                 border: `2px solid ${activeService.color}`,
                 borderBottom: 'none',
+                maxHeight: '80vh',
+                overflowY: 'auto',
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
-                <h3 style={{ color: activeService.color, margin: 0 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 'clamp(8px, 2vw, 12px)', alignItems: 'flex-start' }}>
+                <h3 style={{ color: activeService.color, margin: 0, fontSize: 'clamp(16px, 4vw, 20px)' }}>
                   {activeService.icon} {activeService.title}
                 </h3>
                 <button
                   onClick={closeService}
+                  className="home-page__modal-close"
                   style={{
                     background: 'transparent',
                     border: '1px solid rgba(255,255,255,0.25)',
                     color: 'white',
                     borderRadius: 10,
-                    padding: '6px 10px',
+                    padding: 'clamp(4px, 1.5vw, 6px) clamp(8px, 2vw, 10px)',
                     cursor: 'pointer',
+                    fontSize: 'clamp(14px, 3.5vw, 18px)',
+                    flexShrink: 0,
                   }}
                 >
                   ✕
                 </button>
               </div>
 
-              <p style={{ color: '#ddd', margin: '12px 0 18px', lineHeight: 1.5 }}>
+              <p style={{ color: '#ddd', margin: 'clamp(10px, 2.5vw, 12px) 0 clamp(14px, 3vw, 18px)', lineHeight: 1.5, fontSize: 'clamp(13px, 3.5vw, 15px)' }}>
                 {activeService.details}
               </p>
 
               <button
                 onClick={() => goToTelegram(activeService.title)}
+                className="home-page__modal-btn--primary"
                 style={{
                   width: '100%',
                   background: activeService.color,
                   border: 'none',
                   borderRadius: 12,
-                  padding: 14,
+                  padding: 'clamp(12px, 3vw, 14px)',
                   fontWeight: 'bold',
                   cursor: 'pointer',
                   color: '#000',
+                  fontSize: 'clamp(14px, 3.5vw, 16px)',
                 }}
               >
                 Написать в Telegram
@@ -322,15 +345,17 @@ const HomePage = () => {
 
               <button
                 onClick={closeService}
+                className="home-page__modal-btn--secondary"
                 style={{
                   width: '100%',
-                  marginTop: 10,
+                  marginTop: 'clamp(8px, 2vw, 10px)',
                   background: 'transparent',
                   border: '1px solid #555',
                   borderRadius: 12,
-                  padding: 12,
+                  padding: 'clamp(10px, 2.5vw, 12px)',
                   color: '#fff',
                   cursor: 'pointer',
+                  fontSize: 'clamp(13px, 3.5vw, 15px)',
                 }}
               >
                 Закрыть
